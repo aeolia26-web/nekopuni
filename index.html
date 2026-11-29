@@ -1,0 +1,469 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ネコの肉球ぷにぷに</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Hiragino Maru Gothic ProN",
+               "Meiryo", sans-serif;
+  color: #75472e;
+  background:
+    radial-gradient(circle at 50% 35%, #fffaf2, #f5ddc8);
+  overflow-x: hidden;
+}
+
+.page {
+  max-width: 1100px;
+  margin: auto;
+  padding: 22px 18px 35px;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(25px, 5vw, 43px);
+  margin: 8px 0 5px;
+  color: #75452d;
+  text-shadow: 2px 3px 0 white;
+}
+
+.subtitle {
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.counter {
+  display: inline-block;
+  background: #fff8ee;
+  border: 3px dashed #e8c9ae;
+  border-radius: 25px;
+  padding: 12px 30px;
+  margin: 8px auto 15px;
+  min-width: 220px;
+}
+
+.counter-label {
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.count {
+  font-size: 55px;
+  line-height: 1.1;
+  color: #ff5680;
+  font-weight: 900;
+}
+
+.count small {
+  font-size: 22px;
+  color: #75472e;
+}
+
+.play-area {
+  position: relative;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.paw-button {
+  display: block;
+  width: 100%;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.paw-button img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 45%;
+  filter: drop-shadow(0 10px 15px #a8755540);
+  transition: transform 0.12s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.paw-button:active img,
+.paw-button.pressing img {
+  transform: scale(0.95, 0.92);
+}
+
+.effect {
+  position: absolute;
+  top: 35%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.5);
+  font-size: clamp(30px, 7vw, 60px);
+  font-weight: 900;
+  color: #ff5680;
+  text-shadow: 3px 3px white, -2px -2px white;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 3;
+}
+
+.effect.show {
+  animation: pop 0.65s ease-out;
+}
+
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5) rotate(-10deg);
+  }
+  35% {
+    opacity: 1;
+    transform: translate(-50%, -70%) scale(1.2) rotate(5deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -120%) scale(1);
+  }
+}
+
+.message {
+  min-height: 60px;
+  margin: 12px auto;
+  padding: 14px 20px;
+  max-width: 600px;
+  background: #fff4ed;
+  border: 2px solid #e9c8ad;
+  border-radius: 28px;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.cat {
+  width: min(260px, 65%);
+  border-radius: 25px;
+  margin: 12px auto;
+  display: block;
+  box-shadow: 0 5px 15px #9d6b4930;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.control-button {
+  border: 3px solid white;
+  border-radius: 35px;
+  padding: 13px 25px;
+  background: #ff5680;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 8px #9b624033;
+}
+
+.control-button:active {
+  transform: scale(0.96);
+}
+
+.reset-button {
+  background: #a77b60;
+}
+
+.footer {
+  margin-top: 22px;
+  font-size: 13px;
+  color: #99745e;
+}
+
+.heart {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10;
+  animation: heartUp 1s ease-out forwards;
+}
+
+@keyframes heartUp {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(0.5);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-110px) scale(1.5);
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 12px 10px 25px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+
+  .counter {
+    padding: 9px 22px;
+  }
+
+  .count {
+    font-size: 45px;
+  }
+
+  .message {
+    font-size: 16px;
+  }
+
+  .cat {
+    width: 190px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+
+  <h1>🐾 ネコの肉球ぷにぷに 🐾</h1>
+  <div class="subtitle">
+    肉球をタップしてみてね！💕
+  </div>
+
+  <div class="counter">
+    <div class="counter-label">🐾 ぷにぷに回数</div>
+    <div class="count">
+      <span id="count">0</span><small> 回</small>
+    </div>
+  </div>
+
+  <div class="play-area">
+
+    <button
+      class="paw-button"
+      id="pawButton"
+      aria-label="猫の肉球をぷにぷにする"
+    >
+      <img src="paw.png" alt="ふわふわの猫の肉球">
+    </button>
+
+    <div class="effect" id="effect">
+      ぷにっ！
+    </div>
+
+  </div>
+
+  <div class="message" id="message">
+    🐾 何回でもぷにぷにしてね！ 🐾
+  </div>
+
+  <img
+    class="cat"
+    src="cat.png"
+    alt="気持ちよさそうに眠る猫"
+  >
+
+  <div class="controls">
+    <button class="control-button" id="soundButton">
+      🔊 サウンド：ON
+    </button>
+
+    <button class="control-button reset-button" id="resetButton">
+      ↻ 回数リセット
+    </button>
+  </div>
+
+  <div class="footer">
+    今日も一日お疲れさま。にゃ〜ん💕
+  </div>
+
+</main>
+
+<script>
+const pawButton = document.getElementById("pawButton");
+const countDisplay = document.getElementById("count");
+const message = document.getElementById("message");
+const effect = document.getElementById("effect");
+const soundButton = document.getElementById("soundButton");
+const resetButton = document.getElementById("resetButton");
+
+// 回数を保存
+let count = Number(localStorage.getItem("pawCount")) || 0;
+
+// サウンド設定
+let soundOn = true;
+let audioContext = null;
+
+// メッセージ
+const normalMessages = [
+  "🐾 もっとぷにぷにしてにゃ！",
+  "💕 気持ちいいにゃ〜",
+  "🐱 そこそこ！いい感じ！",
+  "🌸 今日も幸せな一日になりますように",
+  "💗 肉球パワー充電中！",
+  "🐾 にゃんとも幸せ！",
+  "💕 もう一回押してにゃ！",
+  "🌷 ぷにぷに最高！",
+  "🐱 ゴロゴロゴロ……",
+  "✨ 幸せがやってくるにゃ！"
+];
+
+// 効果音
+function playSound() {
+  if (!soundOn) return;
+
+  try {
+    if (!audioContext) {
+      audioContext = new (
+        window.AudioContext ||
+        window.webkitAudioContext
+      )();
+    }
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(
+      620, audioContext.currentTime
+    );
+    oscillator.frequency.exponentialRampToValueAtTime(
+      280, audioContext.currentTime + 0.12
+    );
+
+    gain.gain.setValueAtTime(
+      0.001, audioContext.currentTime
+    );
+    gain.gain.exponentialRampToValueAtTime(
+      0.18, audioContext.currentTime + 0.015
+    );
+    gain.gain.exponentialRampToValueAtTime(
+      0.001, audioContext.currentTime + 0.18
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + 0.2);
+
+  } catch (error) {
+    console.log("サウンドを再生できませんでした");
+  }
+}
+
+// 表示更新
+function updateCount() {
+  countDisplay.textContent = count;
+  localStorage.setItem("pawCount", count);
+}
+
+// 肉球を押したとき
+function drawPaw() {
+  count++;
+  updateCount();
+
+  playSound();
+
+  pawButton.classList.add("pressing");
+  setTimeout(() => {
+    pawButton.classList.remove("pressing");
+  }, 150);
+
+  // 演出文字
+  effect.classList.remove("show");
+  void effect.offsetWidth;
+  effect.classList.add("show");
+
+  // 通常メッセージ
+  let text = normalMessages[
+    Math.floor(Math.random() * normalMessages.length)
+  ];
+
+  // 特別イベント
+  if (count % 50 === 0) {
+    text = "🎉 50回達成！！肉球マスターにゃ！🐾";
+    effect.textContent = "レアにゃ！✨";
+    createHearts(8);
+
+  } else if (count % 30 === 0) {
+    text = "💗 30回達成！ありがとうにゃ〜！";
+    effect.textContent = "ありがとう！";
+
+  } else if (count % 10 === 0) {
+    text = "🌸 10回達成！ぷにぷに名人！";
+    effect.textContent = "やったにゃ！";
+
+  } else {
+    effect.textContent = "ぷにっ！";
+  }
+
+  message.textContent = text;
+}
+
+// ハート演出
+function createHearts(number) {
+  for (let i = 0; i < number; i++) {
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.textContent = ["💕", "💗", "🐾", "💖"][
+      Math.floor(Math.random() * 4)
+    ];
+
+    heart.style.left = Math.random() * 90 + 5 + "vw";
+    heart.style.top = "65vh";
+    heart.style.fontSize = "25px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 1100);
+  }
+}
+
+// 肉球クリック
+pawButton.addEventListener("click", drawPaw);
+
+// サウンド切り替え
+soundButton.addEventListener("click", () => {
+  soundOn = !soundOn;
+
+  soundButton.textContent = soundOn
+    ? "🔊 サウンド：ON"
+    : "🔇 サウンド：OFF";
+});
+
+// 回数リセット
+resetButton.addEventListener("click", () => {
+  if (confirm("ぷにぷに回数を0回に戻しますか？")) {
+    count = 0;
+    updateCount();
+    message.textContent = "🐾 また最初からぷにぷにしてね！";
+  }
+});
+
+// 初期表示
+updateCount();
+
+</script>
+
+</body>
+</html>
