@@ -207,6 +207,52 @@ h1 {
   }
 }
 
+/* スマホ用の上のエリア */
+.top-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 8px 0 12px;
+  flex-wrap: wrap;
+}
+
+.top-area .cat {
+  width: 110px;
+  margin: 0;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px #9d6b4930;
+}
+
+.top-area .counter {
+  margin: 0;
+}
+
+/* スマホでの調整 */
+@media (max-width: 600px) {
+  .top-area {
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .top-area .cat {
+    width: 90px;
+  }
+
+  .top-area .count {
+    font-size: 40px;
+  }
+
+  .play-area {
+    max-width: 340px; /* 肉球を少し小さめに */
+  }
+
+  .message {
+    margin-top: 8px;
+    margin-bottom: 8px;
+  }
+}
+  
 @media (max-width: 600px) {
   .page {
     padding: 12px 10px 25px;
