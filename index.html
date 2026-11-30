@@ -363,6 +363,69 @@ function playSound() {
   }
 }
 
+// 猫の鳴き声「にゃーん」（3回ごと）
+function playMeow() {
+  if (!soundOn) return;
+
+  try {
+    unlockAudio();
+
+    if (!audioContext) {
+      audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    }
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
+
+    const t = audioContext.currentTime;
+    const dur = 0.85;
+
+    // 声のもと
+    const osc = audioContext.createOscillator();
+    osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(420, t);
+    osc.frequency.linearRampToValueAtTime(820, t + 0.18);   // に↗
+    osc.frequency.linearRampToValueAtTime(700, t + 0.4);    // ゃ
+    osc.frequency.linearRampToValueAtTime(380, t + dur);    // ーん↘
+
+    // ビブラート（ゆらぎ）
+    const lfo = audioContext.createOscillator();
+    const lfoGain = audioContext.createGain();
+    lfo.frequency.value = 6;
+    lfoGain.gain.value = 14;
+    lfo.connect(lfoGain);
+    lfoGain.connect(osc.frequency);
+
+    // 口の形（にゃ＝「い」から「あ」へ、ーん＝閉じる）
+    const filter = audioContext.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.Q.value = 3;
+    filter.frequency.setValueAtTime(2300, t);
+    filter.frequency.linearRampToValueAtTime(1300, t + 0.25);
+    filter.frequency.linearRampToValueAtTime(900, t + dur);
+
+    // 音量
+    const gain = audioContext.createGain();
+    gain.gain.setValueAtTime(0.001, t);
+    gain.gain.exponentialRampToValueAtTime(0.9, t + 0.06);
+    gain.gain.setValueAtTime(0.9, t + 0.3);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioContext.destination);
+
+    osc.start(t);
+    lfo.start(t);
+    osc.stop(t + dur + 0.05);
+    lfo.stop(t + dur + 0.05);
+
+  } catch (error) {
+    console.log("鳴き声を再生できませんでした");
+  }
+}
+
 // メッセージ
 const normalMessages = [
   "🐾 もっとぷにぷにしてにゃ！",
@@ -389,7 +452,12 @@ function drawPaw() {
   count++;
   updateCount();
 
-  playSound();
+  // 3回ごとに「にゃーん」、それ以外は「ぷにっ」
+  if (count % 3 === 0) {
+    playMeow();
+  } else {
+    playSound();
+  }
 
   pawButton.classList.add("pressing");
   setTimeout(() => {
@@ -470,11 +538,6 @@ resetButton.addEventListener("click", () => {
 
 // 初期表示
 updateCount();
-</script>
-
-</body>
-</html>
-
 </script>
 
 </body>
