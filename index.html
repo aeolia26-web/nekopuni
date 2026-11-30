@@ -426,6 +426,49 @@ function playMeow() {
   }
 }
 
+// ===== 本物の猫の鳴き声（6個） =====
+// ファイル名・拡張子はここを自分のファイルに合わせて変更してください
+const meowFiles = [
+  "meow1.mp3",
+  "meow2.mp3",
+  "meow3.mp3",
+  "meow4.mp3",
+  "meow5.mp3",
+  "meow6.mp3"
+];
+
+// 先に読み込んでおく（再生が遅れないように）
+const meowAudios = meowFiles.map((file) => {
+  const audio = new Audio(file);
+  audio.preload = "auto";
+  return audio;
+});
+
+let lastMeowIndex = -1;
+
+function playMeowFile() {
+  if (!soundOn) return;
+
+  unlockAudio();
+
+  // 前回と同じ鳴き声が連続しないように選ぶ
+  let index;
+  do {
+    index = Math.floor(Math.random() * meowAudios.length);
+  } while (index === lastMeowIndex && meowAudios.length > 1);
+  lastMeowIndex = index;
+
+  const audio = meowAudios[index];
+  audio.currentTime = 0;
+
+  const result = audio.play();
+
+  // 再生できなかったとき（ファイルが無い等）は合成音で代用
+  if (result && typeof result.catch === "function") {
+    result.catch(() => playMeow());
+  }
+}
+
 // メッセージ
 const normalMessages = [
   "🐾 もっとぷにぷにしてにゃ！",
@@ -454,7 +497,7 @@ function drawPaw() {
 
   // 3回ごとに「にゃーん」、それ以外は「ぷにっ」
   if (count % 3 === 0) {
-    playMeow();
+    playMeowFile();
   } else {
     playSound();
   }
